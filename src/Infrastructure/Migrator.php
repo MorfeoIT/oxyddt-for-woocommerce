@@ -32,7 +32,7 @@ final class Migrator {
 	/**
 	 * The schema version this code expects.
 	 */
-	public const TARGET_VERSION = 4;
+	public const TARGET_VERSION = 5;
 
 	/**
 	 * The audit log table, without the WordPress prefix.
@@ -156,6 +156,16 @@ final class Migrator {
 			4 => function (): void {
 				$this->create_documents_table();
 			},
+			// The register's own sort. Its default order is by document date, and
+			// with no filter applied there is no leading column for the database
+			// to work from: `status (status,document_date)` starts at a column the
+			// unfiltered query never constrains, so every page of the register was
+			// sorting the whole table. An index that starts at the date fixes the
+			// unfiltered case, and `id` after it settles the notes that share a
+			// day, which is most of them.
+			5 => function (): void {
+				$this->create_documents_table();
+			},
 		);
 	}
 
@@ -264,6 +274,7 @@ final class Migrator {
 			PRIMARY KEY  (id),
 			UNIQUE KEY document_number (series,sequence_year,sequence_number),
 			KEY status (status,document_date),
+			KEY document_date (document_date,id),
 			KEY customer (customer_id),
 			KEY issued (issued_at),
 			KEY recipient_name (recipient_name)

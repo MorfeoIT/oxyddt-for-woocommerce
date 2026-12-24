@@ -5,6 +5,16 @@ read; this one is for whoever works on the plugin.
 
 ## [Unreleased]
 
+### Fixed
+
+* **The register sorts on an index again.** Its default order is by document
+  date, and no index started at that column: `status (status,document_date)`
+  begins at a column the unfiltered register never constrains, so every page of
+  it sorted the whole table. Schema version 5 adds `document_date
+  (document_date,id)`. Nothing about what the register shows changes; on a shop
+  with a few hundred notes nothing visible changes either, which is exactly why
+  it was worth fixing before there were tens of thousands.
+
 ### The rest of the specification, for the free plugin
 
 * **Prices, when a shop wants them.** Off by default, because a delivery note is
@@ -32,7 +42,7 @@ read; this one is for whoever works on the plugin.
 
 ### Sprint 8 (part) — the bench, and Italian
 
-* A test bench at `test.44123.it/oxyddt`: a clean WordPress with only WooCommerce
+* A test bench: a clean WordPress with only WooCommerce
   and plugin-check on it, and the plugin installed the way a release is built.
   Twenty-four checks of a working day pass there, and **Plugin Check reports no
   errors**.
