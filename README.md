@@ -45,15 +45,12 @@ src/Security/        capabilities
 src/Settings/        the option row
 src/Audit/           the append-only register
 src/Admin/           the WooCommerce → DDT screen
-docs/                specification, identity, architecture, release gates
+docs/                architecture
 ```
 
 ## Documentation
 
-* [`docs/00-specifica-originale.md`](docs/00-specifica-originale.md) — the brief this was built from
-* [`docs/01-identita.md`](docs/01-identita.md) — names, prefixes, and what is still open
 * [`docs/02-architettura.md`](docs/02-architettura.md) — how it is put together, and why
-* [`docs/03-rilascio.md`](docs/03-rilascio.md) — what has to be true before a release
 
 ## Licence
 
