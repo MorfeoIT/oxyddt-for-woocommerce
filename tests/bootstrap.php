@@ -74,6 +74,15 @@ tests_add_filter(
 	}
 );
 
+// When the services registered, relative to `init`. It has happened long before
+// any test runs, so it is written down as it happens.
+tests_add_filter(
+	'oxyddt_init',
+	static function (): void {
+		$GLOBALS['oxyddt_services_registered_on_init'] = doing_action( 'init' );
+	}
+);
+
 /**
  * Install what activation would have installed.
  *

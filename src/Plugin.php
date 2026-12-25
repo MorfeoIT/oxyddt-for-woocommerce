@@ -194,6 +194,32 @@ final class Plugin {
 		 */
 		do_action( 'oxyddt_register_services', $container );
 
+		// Not here, at plugins_loaded: the tabs carry translated labels, and
+		// WordPress has not worked out the language yet. Asking this early made it
+		// write a notice in the log of every admin page. Priority 0, so that
+		// everything a service hooks is still ahead.
+		if ( did_action( 'init' ) ) {
+			$this->register_services( $container );
+
+			return;
+		}
+
+		add_action(
+			'init',
+			function () use ( $container ): void {
+				$this->register_services( $container );
+			},
+			0
+		);
+	}
+
+	/**
+	 * Let every service add its hooks, then tell the add-ons.
+	 *
+	 * @param Container $container The service container.
+	 * @return void
+	 */
+	private function register_services( Container $container ): void {
 		foreach ( $container->ids() as $id ) {
 			$service = $container->get( $id );
 
@@ -206,6 +232,7 @@ final class Plugin {
 		 * Fires when OxyDDT has started and every service has registered.
 		 *
 		 * @since 0.1.0
+		 * @since 0.2.1 Fires on `init`, priority 0, when translations are ready.
 		 *
 		 * @param Container $container The service container.
 		 */

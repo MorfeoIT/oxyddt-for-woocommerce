@@ -5,8 +5,15 @@ read; this one is for whoever works on the plugin.
 
 ## [Unreleased]
 
+## [0.2.1]
+
 ### Fixed
 
+* **Services register on `init`, priority 0, no longer at `plugins_loaded`.** The
+  tabs carry translated labels, and asking for a translation before WordPress
+  knows the language makes it log a notice on every admin page. `oxyddt_init`
+  moves with them, so an add-on's own tabs are cured by the same change;
+  `oxyddt_register_services` stays where it was.
 * **The register sorts on an index again.** Its default order is by document
   date, and no index started at that column: `status (status,document_date)`
   begins at a column the unfiltered register never constrains, so every page of

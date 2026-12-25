@@ -4,7 +4,7 @@ Tags: woocommerce, ddt, delivery note, italy, shipping
 Requires at least: 6.5
 Tested up to: 7.0
 Requires PHP: 8.1
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -66,6 +66,10 @@ No, unless you turn that on in the settings first. Delivery notes are accounting
 records and the default is to leave them alone.
 
 == Changelog ==
+
+= 0.2.1 =
+* Translations are asked for when WordPress is ready to give them. Asking earlier left a notice in the log on every admin page.
+* The register sorts on an index, so it stays quick on a shop with tens of thousands of delivery notes.
 
 = 0.2.0 =
 * Prices on the delivery note, when a shop wants them: off by default, because a delivery note is not an invoice and most of them are handed to a courier.

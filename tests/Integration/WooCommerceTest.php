@@ -40,6 +40,18 @@ final class WooCommerceTest extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The services registered on `init`, not at `plugins_loaded`.
+	 *
+	 * Their tabs carry translated labels, and a translation asked for before
+	 * WordPress knows the language is a notice in the log of every admin page.
+	 *
+	 * @return void
+	 */
+	public function test_the_services_register_when_translations_are_ready(): void {
+		$this->assertTrue( $GLOBALS['oxyddt_services_registered_on_init'] );
+	}
+
+	/**
 	 * Asking whether orders live in the dedicated tables must never fatal,
 	 * whichever way the shop is configured.
 	 *

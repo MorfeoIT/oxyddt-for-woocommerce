@@ -78,7 +78,9 @@ più la data rispondono già a tutte le domande per cui il registro esiste.
   CRUD e API di WooCommerce. È l'unico modo perché il plugin funzioni con
   entrambe le memorizzazioni.
 * Il boot del plugin è su `plugins_loaded` a priorità 20, dopo che WooCommerce
-  ha avuto modo di esserci.
+  ha avuto modo di esserci. I servizi si registrano su `init`, priorità 0: le
+  schede hanno etichette tradotte, e prima di allora WordPress non conosce la
+  lingua.
 
 ## Capability
 
