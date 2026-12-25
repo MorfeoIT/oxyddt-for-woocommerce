@@ -7,6 +7,12 @@ issued, and a PDF.
 Part of the [OxyWP](https://oxywp.com/) family, alongside OxyProfit, OxyArea and
 WP Easy.
 
+![The register of the delivery notes issued](.github/register.png)
+
+*The register, here with OxyDDT PRO active: the free plugin has the first three tabs, Settings, All delivery notes and Numbering.*
+
+Installable zip: [Releases](https://github.com/MorfeoIT/oxyddt-for-woocommerce/releases/latest). WordPress 6.5+, WooCommerce 8.2+, PHP 8.1+.
+
 ## Requirements
 
 | | |
