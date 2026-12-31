@@ -26,6 +26,11 @@ use Oxysoft\OxyDDT\Settings\Settings;
  * @return void
  */
 function oxyddt_uninstall_site(): void {
+	// What the update check remembers of the product site's last answer. It
+	// expires by itself; it is removed here so that nothing of the plugin is left,
+	// whatever the shop chose to keep.
+	delete_transient( 'oxyddt_self_update' );
+
 	$settings = get_option( Settings::OPTION );
 
 	if ( ! is_array( $settings ) || empty( $settings['delete_data_on_uninstall'] ) ) {
