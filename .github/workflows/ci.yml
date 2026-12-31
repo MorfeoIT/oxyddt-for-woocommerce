@@ -216,7 +216,7 @@ jobs:
       - name: And everything users need must be
         run: |
           status=0
-          for required in oxyddt-for-woocommerce.php readme.txt uninstall.php LICENSE src assets templates \
+          for required in oxyddt-for-woocommerce.php self-update.php readme.txt uninstall.php LICENSE src assets templates \
                           languages/oxyddt-for-woocommerce.pot \
                           languages/oxyddt-for-woocommerce-it_IT.mo \
                           vendor/autoload.php vendor/dompdf/dompdf; do

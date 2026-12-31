@@ -4,6 +4,7 @@
 
     <file>src</file>
     <file>oxyddt-for-woocommerce.php</file>
+    <file>self-update.php</file>
     <file>uninstall.php</file>
 
     <exclude-pattern>*/vendor/*</exclude-pattern>

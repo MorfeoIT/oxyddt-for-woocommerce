@@ -2,13 +2,14 @@
 /**
  * Plugin Name:       OxyDDT – Italian Delivery Notes (DDT) for WooCommerce
  * Plugin URI:        https://oxywp.com/plugins/oxyddt-for-woocommerce/
+ * Update URI:        https://oxywp.com/plugins/oxyddt-for-woocommerce/
  * Description:       Issue Italian delivery notes (documenti di trasporto) from WooCommerce orders: partial fulfilment, protected numbering, immutable issued documents and PDF.
- * Version:           0.2.1
+ * Version:           0.2.2
  * Requires at least: 6.5
  * Requires PHP:      8.1
  * Requires Plugins:  woocommerce
  * WC requires at least: 8.2
- * WC tested up to:   11.0
+ * WC tested up to:   11.4
  * Author:            Oxysoft
  * Author URI:        https://oxysoft.it/
  * License:           GPL-2.0-or-later
@@ -29,7 +30,17 @@ use Oxysoft\OxyDDT\Infrastructure\WooCommerce;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION     = '0.2.1';
+// Updates come from the product site, because this plugin is not in the
+// WordPress.org directory. The file is left out of a build made for the
+// directory, where updating from anywhere else is not allowed. It is loaded
+// before everything else and whatever the requirements below say: a site
+// this version cannot run on is exactly the one that needs the next.
+if ( is_readable( __DIR__ . '/self-update.php' ) ) {
+	require_once __DIR__ . '/self-update.php';
+	SelfUpdate\register();
+}
+
+const VERSION     = '0.2.2';
 const PLUGIN_FILE = __FILE__;
 const MIN_PHP     = '8.1';
 const MIN_WP      = '6.5';
@@ -166,9 +177,9 @@ function requirements_notice(): void {
 /**
  * Boot the plugin.
  *
- * No load_plugin_textdomain() call: WordPress has loaded translations for
- * directory-hosted plugins by itself since 4.6, and since 6.7 calling it this
- * early is what produces the "loaded too early" notice.
+ * Translations are not asked for here: this runs on `plugins_loaded`, and since
+ * 6.7 asking that early is what produces the "loaded too early" notice. They
+ * are loaded by load_translations(), on `init`.
  *
  * @return void
  */
@@ -190,6 +201,26 @@ function bootstrap(): void {
 // Priority 20: WooCommerce loads on plugins_loaded at the default priority, and
 // asking whether it is there has to happen after it has had the chance to be.
 add_action( 'plugins_loaded', __NAMESPACE__ . '\\bootstrap', 20 );
+
+/**
+ * Load the translations shipped inside the plugin.
+ *
+ * WordPress has loaded translations by itself since 4.6, but only the ones it
+ * downloads from the directory. The `languages` folder a plugin carries with it
+ * is found automatically from 6.7 only: on 6.5 and 6.6, which this plugin
+ * supports, nobody opens the bundled file and the plugin stays in English
+ * without a word of complaint.
+ *
+ * On `init`, and before the services register there at priority 0 with their
+ * translated labels.
+ *
+ * @return void
+ */
+function load_translations(): void {
+	// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Needed below WordPress 6.7 for the files in the package; see above.
+	load_plugin_textdomain( 'oxyddt-for-woocommerce', false, dirname( plugin_basename( PLUGIN_FILE ) ) . '/languages' );
+}
+add_action( 'init', __NAMESPACE__ . '\\load_translations', -1 );
 
 // Declared at file load time, not inside a hook of ours: WooCommerce fires this
 // while it boots, which is earlier than anything the plugin does afterwards.

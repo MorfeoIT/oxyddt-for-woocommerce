@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: OxyDDT – Italian Delivery Notes (DDT) for WooCommerce 0.2.1\n"
+"Project-Id-Version: OxyDDT – Italian Delivery Notes (DDT) for WooCommerce 0.2.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/oxyddt-for-woocommerce\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -1072,4 +1072,12 @@ msgstr ""
 
 #: templates/pdf/document.php:279
 msgid "Received by"
+msgstr ""
+
+#: self-update.php
+msgid "The update could not be checked against the published checksum, so it was not installed. Try again later."
+msgstr ""
+
+#: self-update.php
+msgid "The update package does not match its published checksum, so it was not installed. Try again later; if it happens again, download the plugin from oxywp.com."
 msgstr ""

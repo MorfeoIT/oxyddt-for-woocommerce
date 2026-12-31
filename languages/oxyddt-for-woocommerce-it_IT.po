@@ -1078,3 +1078,11 @@ msgstr "Totale, IVA esclusa"
 #: templates/pdf/document.php:217
 msgid "Amounts are net of tax and are stated for the goods listed above. This document is not an invoice."
 msgstr "Gli importi sono al netto dell'IVA e si riferiscono alla merce elencata sopra. Questo documento non è una fattura."
+
+#: self-update.php
+msgid "The update could not be checked against the published checksum, so it was not installed. Try again later."
+msgstr "Non è stato possibile confrontare l’aggiornamento con l’impronta pubblicata, quindi non è stato installato. Riprova più tardi."
+
+#: self-update.php
+msgid "The update package does not match its published checksum, so it was not installed. Try again later; if it happens again, download the plugin from oxywp.com."
+msgstr "Il pacchetto dell’aggiornamento non corrisponde all’impronta pubblicata, quindi non è stato installato. Riprova più tardi; se succede ancora, scarica il plugin da oxywp.com."
